@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+           background: #1A2980;  /* fallback for old browsers */
+           background: -webkit-linear-gradient(to right, #26D0CE, #1A2980);  /* Chrome 10-25, Safari 5.1-6 */
+            background: linear-gradient(to right, #26D0CE, #1A2980); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+            color:aliceblue ;
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            margin-top: 100px;
+        }
+        h2 {
+           font-size: 72px;
+           background: -webkit-linear-gradient(#a8edea, #fed6e3);
+           -webkit-background-clip: text;
+           -webkit-text-fill-color: transparent;
+        }
+
+            button{
+                background-image: linear-gradient(to top, #a8edea 0%, #fed6e3 100%);
+                padding: 10px;
+                font-size: 1rem;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                font-weight: bold;
+                color: #1A2980 ;
+                border: 3px solid black ;
+                text-align: center;
+                border-radius: 5px;
+                box-shadow: 2px , 2px , 4px , whitesmoke;
+            }
+            p{
+                font-size: 1rem;
+                color: white;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+
+    </style>
+</head>
+<body>
+    <div class="content">
+        <h2>Voice To Text Converter</h2>
+        <button id="btn">🎤 Speak Now</button>
+        <button id="clearbtn">🧹Clear</button>
+        <p id="output"></p>
+    </div>
+</body>
+<script>
+    const btn = document.querySelector('#btn')
+    const output = document.querySelector('#output')
+    const clearbtn = document.querySelector('#clearbtn')
+    btn.addEventListener('click' , () => {
+        const recognition = new webkitSpeechRecognition();
+        recognition.lang = "en-US";
+        recognition.start()
+
+        recognition.onresult = (event) => {
+            output.textContent = event.results[0]
+            [0].transcript;
+            output.style.fontSize = "2rem";
+            output.style.fontFamily =  "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;"         
+        }
+    })
+    clearbtn.addEventListener('click' , () => {
+        output.textContent = ''
+    })
+</script>
+</html>
